@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GDI Nexa Studio - Ultra-Premium Agency</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #05070E;
+      --mesh-glow: #1E1B8B;
+      --border-color: #00E5FF;
+      --cta-color: #F59E0B;
+      --text-primary: #F5F5F5;
+      --text-secondary: #CCCCCC;
+      --glass-bg: rgba(255, 255, 255, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Glassmorphism Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1.5rem 5%;
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--cta-color);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      padding: 5px 0;
+      transition: color 0.3s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--cta-color);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 5%;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(30, 27, 139, 0.05) 1px, transparent 1px),
+        radial-gradient(circle at 80% 80%, rgba(30, 27, 139, 0.05) 1px, transparent 1px);
+      background-size: 400px 400px;
+      z-index: -1;
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      color: var(--cta-color);
+      text-shadow: 0 0 10px rgba(245, 158, 11, 0.3);
+    }
+
+    .hero p {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.25rem;
+      max-width: 600px;
+      margin-bottom: 2.5rem;
+      color: var(--text-secondary);
+    }
+
+    .hero .cta {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      background: var(--cta-color);
+      color: var(--bg-primary);
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+    }
+
+    .hero .cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+    }
+
+    /* Before/After Slider */
+    .slider-container {
+      max-width: 1200px;
+      margin: 4rem auto;
+      position: relative;
+      height: 400px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(0, 229, 255, 0.15);
+    }
+
+    .slider {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      transition: all 0.5s ease;
+    }
+
+    .slider-before, .slider-after {
+      width: 50%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      text-align: center;
+    }
+
+    .slider-before {
+      background: url('logo.png') no-repeat center center/cover;
+      background-color: rgba(0, 0, 0, 0.6);
+    }
+
+    .slider-after {
+      background: url('portrait.png') no-repeat center center/cover;
+      background-color: rgba(0, 0, 0, 0.6);
+    }
+
+    .slider-handle {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 2px;
+      height: 100%;
+      background: var(--border-color);
+      transform: translateX(-50%);
+      cursor: ew-resize;
+    }
+
+    /* Concept Work Bento Grid */
+    .bento-grid {
+      max-width: 1400px;
+      margin: 5rem auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.5rem;
+      padding: 0 5%;
+    }
+
+    .bento-item {
+      background: var(--glass-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 2.5rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .bento-item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(0, 229, 255, 0.2);
+    }
+
+    .bento-item h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--cta-color);
+    }
+
+    .bento-item p {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* 5-Step Process */
+    .process {
+      max-width: 1200px;
+      margin: 6rem auto;
+      padding: 0 5%;
+    }
+
+    .process h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 3rem;
+      color: var(--cta-color);
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2rem;
+    }
+
+    .process-step {
+      background: var(--glass-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .process-step:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 229, 255, 0.2);
+    }
+
+    .process-step h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      color: var(--cta-color);
+    }
+
+    .process-step p {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Pricing Cards */
+    .pricing {
+      max-width: 1200px;
+      margin: 6rem auto;
+      padding: 0 5%;
+    }
+
+    .pricing h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 3rem;
+      color: var(--cta-color);
+    }
+
+    .pricing-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .pricing-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 3rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      border: 1px solid var(--border-color);
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 10px 25px rgba(0, 229, 255, 0.2);
+    }
+
+    .pricing-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.6rem;
+      margin-bottom: 1.5rem;
+      color: var(--cta-color);
+    }
+
+    .pricing-card p {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .pricing-amount {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--cta-color);
+      margin: 1.5rem 0;
+    }
+
+    .pricing-note {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 1.5rem;
+    }
+
+    /* Booking Form */
+    .booking {
+      max-width: 800px;
+      margin: 6rem auto;
+      padding: 0 5%;
+    }
+
+    .booking h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 2.5rem;
+      color: var(--cta-color);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      color: var(--cta-color);
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background: var(--glass-bg);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--cta-color);
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2);
+    }
+
+    .form-group textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .btn-submit {
+      display: block;
+      width: 100%;
+      padding: 1.2rem;
+      background: var(--cta-color);
+      color: var(--bg-primary);
+      border: none;
+      border-radius: 8px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+    }
+
+    /* FAQ Accordion */
+    .faq {
+      max-width: 800px;
+      margin: 6rem auto;
+      padding: 0 5%;
+    }
+
+    .faq h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 2.5rem;
+      color: var(--cta-color);
+    }
+
+    .faq-item {
+      background: var(--glass-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+
+    .faq-header {
+      padding: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--glass-bg);
+      transition: all 0.3s ease;
+    }
+
+    .faq-header:hover {
+      background: rgba(30, 27, 139, 0.1);
+    }
+
+    .faq-header h3 {
+      margin: 0;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      color: var(--cta-color);
+    }
+
+    .faq-content {
+      padding: 1.5rem;
+      background: var(--glass-bg);
+      display: none;
+      color: var(--text-secondary);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+    }
+
+    .faq-content.show {
+      display: block;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-primary);
+      padding: 3rem 5% 2rem;
+      text-align: center;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .social-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 1.2rem;
+      transition: color 0.3s;
+    }
+
+    .social-links a:hover {
+      color: var(--cta-color);
+    }
+
+    .footer-text {
+      color: var(--text-secondary);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+    }
+
+    /* Hero CEO Card */
+.hero-ceo-card {
+  margin-top: 3rem;
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+}
+
+.hero-portrait {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(245, 158, 11, 0.3), 0 0 80px rgba(0, 229, 255, 0.2);
+  border: 2px solid rgba(245, 158, 11, 0.5);
+}
+
+.hero-ceo-label {
+  margin-top: 1rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--cta-color);
+  text-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
+}
+
+/* Before/After Slider Enhancements */
+.mockup-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.raster-mockup {
+  width: 90%;
+  max-width: 380px;
+}
+
+.warning-badge {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 0, 0, 0.9);
+  color: #fff;
+  padding: 0.6rem 1.2rem;
+  border-radius: 30px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4);
+  animation: pulse-red 2s infinite;
+}
+
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4); transform: translateX(-50%) scale(1); }
+  50% { box-shadow: 0 8px 25px rgba(255, 0, 0, 0.6); transform: translateX(-50%) scale(1.05); }
+}
+
+.framed-mockup {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: linear-gradient(135deg, rgba(5, 7, 14, 0.95) 0%, rgba(30, 27, 139, 0.2) 100%);
+  border: 1px solid var(--border-color);
+  box-shadow: inset 0 0 30px rgba(0, 229, 255, 0.2), 0 0 50px rgba(245, 158, 11, 0.15);
+  border-radius: 16px;
+}
+
+.vector-mockup {
+  width: 85%;
+  max-width: 320px;
+  filter: drop-shadow(0 8px 20px rgba(245, 158, 11, 0.3));
+}
+
+.badge {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(16, 185, 129, 0.9);
+  color: #fff;
+  padding: 0.6rem 1.2rem;
+  border-radius: 30px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Luxury Concept Cards */
+.luxury-card {
+  background: linear-gradient(145deg, rgba(15, 20, 35, 0.9) 0%, rgba(30, 27, 139, 0.05) 100%);
+  border: 1px solid rgba(0, 229, 255, 0.3);
+  box-shadow: 0 10px 40px rgba(0, 229, 255, 0.1);
+}
+
+.luxury-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 50px rgba(0, 229, 255, 0.25), 0 0 30px rgba(245, 158, 11, 0.2);
+  border-color: var(--cta-color);
+}
+
+.card-preview {
+  height: 200px;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  position: relative;
+  border: 1px solid rgba(0, 229, 255, 0.2);
+}
+
+.video-preview {
+  height: 200px;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  position: relative;
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  background: #000;
+}
+
+.luxury-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(5, 7, 14, 0.95) 0%, rgba(30, 27, 139, 0.1) 50%, rgba(245, 158, 11, 0.05) 100%);
+  opacity: 0.8;
+}
+
+.vector-preview {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(45deg, rgba(245, 158, 11, 0.15) 25%, transparent 25%, transparent 50%, rgba(245, 158, 11, 0.15) 50%, rgba(245, 158, 11, 0.15) 75%, transparent 75%, transparent),
+    linear-gradient(45deg, rgba(0, 229, 255, 0.15) 25%, transparent 25%, transparent 50%, rgba(0, 229, 255, 0.15) 50%, rgba(0, 229, 255, 0.15) 75%, transparent 75%, transparent);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+  opacity: 0.6;
+  mix-blend-mode: overlay;
+}
+
+.botanical-card .luxury-gradient {
+  background: linear-gradient(135deg, rgba(5, 7, 14, 0.95) 0%, rgba(30, 27, 139, 0.05) 50%, rgba(34, 197, 94, 0.05) 100%);
+}
+
+.analytics-card .luxury-gradient {
+  background: linear-gradient(135deg, rgba(5, 7, 14, 0.95) 0%, rgba(30, 27, 139, 0.05) 50%, rgba(139, 92, 246, 0.05) 100%);
+}
+
+.founder-card .luxury-gradient {
+  background: linear-gradient(135deg, rgba(5, 7, 14, 0.95) 0%, rgba(30, 27, 139, 0.05) 50%, rgba(245, 158, 11, 0.05) 100%);
+}
+
+.promo-card .luxury-gradient {
+  background: linear-gradient(135deg, rgba(5, 7, 14, 0.95) 0%, rgba(30, 27, 139, 0.05) 50%, rgba(6, 182, 212, 0.05) 100%);
+}
+
+/* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .process-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Glassmorphism Navbar -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="#" class="logo">GDI Nexa Studio</a>
+      <div class="nav-links">
+        <a href="#hero">Home</a>
+        <a href="#slider">Portfolio</a>
+        <a href="#bento">Concepts</a>
+        <a href="#pricing">Packages</a>
+        <a href="#booking">Contact</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <h1>Brand identity that looks established from day one</h1>
+      <p>3 Founding-Client Slots Open - Limited availability for premium partnerships</p>
+      <a href="#booking" class="cta">Schedule Your Consultation</a>
+    </div>
+    <div class="hero-ceo-card">
+      <img src="portrait.png" alt="Bijoy Hasan — CEO" class="hero-portrait">
+      <div class="hero-ceo-label">Bijoy Hasan — CEO, GDI Nexa Studio</div>
+    </div>
+  </section>
+
+  <!-- Interactive Before/After Visual Showcase -->
+  <section class="slider-container" id="slider">
+    <div class="slider">
+      <div class="slider-before">
+        <div class="mockup-container">
+          <img src="logo.png" class="raster-mockup" alt="Blurry Mockup" style="filter: blur(12px) contrast(50%) brightness(30%); max-width: 100%;">
+          <div class="warning-badge">Blurry • Unscalable • Generic</div>
+        </div>
+      </div>
+      <div class="slider-after">
+        <div class="framed-mockup">
+          <img src="logo.png" class="vector-mockup" alt="Crisp Vector" style="max-width: 100%;">
+          <div class="badge">4K Ready • True Vector SVG • Brand System</div>
+        </div>
+      </div>
+    </div>
+    <div class="slider-handle" style="background: var(--border-color); box-shadow: 0 0 15px var(--border-color); cursor: ew-resize;"></div>
+  </section>
+
+  <!-- Concept Work Bento Grid -->
+  <section class="bento-grid" id="bento">
+    <div class="bento-item luxury-card botanical-card">
+      <div class="card-preview">
+        <div class="luxury-gradient"></div>
+        <div class="vector-preview"></div>
+      </div>
+      <h3>Aura Botanicals</h3>
+      <p>Elegant botanical branding for wellness brands. Custom typography, color systems, and lifestyle imagery that captures natural serenity.</p>
+    </div>
+    <div class="bento-item luxury-card analytics-card">
+      <div class="card-preview">
+        <div class="luxury-gradient"></div>
+        <div class="vector-preview"></div>
+      </div>
+      <h3>Nexus AI Analytics</h3>
+      <p>Cutting-edge data visualization systems for tech innovators. Interactive dashboards with motion-driven insights and predictive analytics.</p>
+    </div>
+    <div class="bento-item luxury-card founder-card">
+      <div class="card-preview">
+        <div class="luxury-gradient"></div>
+        <div class="vector-preview"></div>
+      </div>
+      <h3>Founder + Brand Kit</h3>
+      <p>Complete executive branding package including personal logo, signature color palette, and curated visual assets for thought leadership.</p>
+    </div>
+    <div class="bento-item luxury-card promo-card">
+      <div class="card-preview video-preview">
+        <video src="promo.mp4" autoplay loop muted playsinline style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;"></video>
+      </div>
+      <h3>Promo Reel</h3>
+      <p>Dynamic motion graphics showcase featuring our signature style - bold gradients, kinetic typography, and premium video production.</p>
+    </div>
+  </section>
+
+  <!-- 5-Step Process -->
+  <section class="process" id="process">
+    <h2>5-Step Process + Honest Limits</h2>
+    <div class="process-steps">
+      <div class="process-step">
+        <h3>Discovery & Strategy</h3>
+        <p>In-depth brand analysis and market positioning to establish your unique value proposition and growth trajectory.</p>
+      </div>
+      <div class="process-step">
+        <h3>Creative Development</h3>
+        <p>Concept exploration and refinement through collaborative design sprints with real-time feedback cycles.</p>
+      </div>
+      <div class="process-step">
+        <h3>Production & Implementation</h3>
+        <p>High-fidelity asset creation with meticulous attention to detail and cross-platform compatibility.</p>
+      </div>
+      <div class="process-step">
+        <h3>Launch & Optimization</h3>
+        <p>Strategic rollout with performance monitoring and iterative refinement for maximum impact.</p>
+      </div>
+      <div class="process-step">
+        <h3>Honest Limits</h3>
+        <p>Transparent scope definition and resource management to ensure quality without compromise.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Cards -->
+  <section class="pricing" id="pricing">
+    <h2>Founding-Client Pricing Packages</h2>
+    <div class="pricing-cards">
+      <div class="pricing-card">
+        <h3>Vector Polish</h3>
+        <p>Premium logo design with 3 concept variations, color system development, and brand guidelines.</p>
+        <div class="pricing-amount">$75</div>
+        <div class="pricing-note">Payoneer/Wise accepted</div>
+      </div>
+      <div class="pricing-card">
+        <h3>Brand Identity Kit</h3>
+        <p>Complete visual system including logo, color palette, typography, and stationery templates for cohesive branding.</p>
+        <div class="pricing-amount">$150</div>
+        <div class="pricing-note">Payoneer/Wise accepted</div>
+      </div>
+      <div class="pricing-card">
+        <h3>Brand + Motion</h3>
+        <p>Logo animation, social media templates, and motion graphics package for digital presence enhancement.</p>
+        <div class="pricing-amount">$290</div>
+        <div class="pricing-note">Payoneer/Wise accepted</div>
+      </div>
+      <div class="pricing-card">
+        <h3>Full Stack Launch</h3>
+        <p>Complete brand identity, motion systems, website integration, and 3-month support package.</p>
+        <div class="pricing-amount">$490</div>
+        <div class="pricing-note">Payoneer/Wise accepted</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Form -->
+  <section class="booking" id="booking">
+    <h2>Let's Create Something Remarkable</h2>
+    <form>
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Your full name" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="contact@gdinexastudio.com" required>
+      </div>
+      <div class="form-group">
+        <label for="message">Project Inquiry</label>
+        <textarea id="message" placeholder="Describe your project needs and goals..." required></textarea>
+      </div>
+      <button type="submit" class="btn-submit">Submit Inquiry</button>
+    </form>
+  </section>
+
+  <!-- FAQ Accordion -->
+  <section class="faq" id="faq">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <div class="faq-header">
+        <h3>What makes GDI Nexa Studio different?</h3>
+      </div>
+      <div class="faq-content show">
+        We combine premium design aesthetics with strategic business outcomes. Our process is transparent, our timelines are realistic, and our results are measurable.
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-header">
+        <h3>How long does a typical project take?</h3>
+      </div>
+      <div class="faq-content show">
+        Most brand identity projects complete in 3-4 weeks, while full visual systems take 6-8 weeks depending on scope and complexity.
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-header">
+        <h3>Do you work with international clients?</h3>
+      </div>
+      <div class="faq-content show">
+        Yes, we specialize in global partnerships with clients across North America, Europe, and Asia-Pacific regions.
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="social-links">
+        <a href="#" aria-label="Instagram">📸</a>
+        <a href="#" aria-label="Facebook">📘</a>
+        <a href="#" aria-label="Pinterest">📌</a>
+        <a href="#" aria-label="Adobe Stock">🖼️</a>
+        <a href="#" aria-label="Zedge">🎮</a>
+      </div>
+      <p class="footer-text">© 2026 GDI Nexa Studio. All rights reserved. Crafted with precision in E: drive.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
