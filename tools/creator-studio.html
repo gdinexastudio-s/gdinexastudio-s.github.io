@@ -52,8 +52,8 @@
     a { color: inherit; }
     ::selection { color: #06100f; background: var(--cyan); }
     :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
-    .particle-field { position: fixed; z-index: -1; inset: 0; width: 100%; height: 100%; opacity: .62; pointer-events: none; }
-    .shell { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .particle-field { position: fixed; z-index: 0; inset: 0; width: 100%; height: 100%; opacity: .62; pointer-events: none; }
+    .shell { position: relative; z-index: 1; width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 20px; border-bottom: 1px solid var(--line); }
     .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
     .brand-mark { display: grid; width: 38px; aspect-ratio: 1; place-items: center; border: 1px solid rgba(102,242,225,.27); border-radius: 12px; color: var(--cyan); background: linear-gradient(145deg, rgba(102,242,225,.12), rgba(255,255,255,.025)); font-size: 11px; font-weight: 850; letter-spacing: -.08em; }
@@ -95,7 +95,7 @@
     .topic-card:hover, .topic-card[aria-pressed="true"] { transform: translateY(-2px); border-color: rgba(102,242,225,.36); background: linear-gradient(145deg, rgba(102,242,225,.075), transparent), #0c1017; }
     .topic-meta { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 10px; color: var(--cyan); font-size: 8px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
     .topic-card strong { display: block; margin-bottom: 6px; font-size: 12px; letter-spacing: -.02em; }
-    .topic-card span:last-child { display: block; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .topic-card > span:last-child { display: block; color: var(--muted); font-size: 10px; line-height: 1.5; }
     .radar-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
     .radar-result { flex: 1; min-height: 42px; padding: 10px 12px; border: 1px dashed rgba(255,255,255,.13); border-radius: 11px; color: var(--soft); font-size: 10px; line-height: 1.5; }
     .button { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; gap: 8px; padding: 0 13px; border: 1px solid var(--line); border-radius: 11px; color: var(--text); background: rgba(255,255,255,.04); cursor: pointer; font-size: 10px; font-weight: 700; text-decoration: none; transition: transform .2s ease, border-color .2s ease, background .2s ease; }
